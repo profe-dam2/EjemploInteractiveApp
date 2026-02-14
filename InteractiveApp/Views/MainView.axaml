@@ -1,0 +1,221 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:vm="using:InteractiveApp.ViewModels"
+             xmlns:anim="https://github.com/whistyun/AnimatedImage.Avalonia"
+             xmlns:asyncImageLoader="clr-namespace:AsyncImageLoader;assembly=AsyncImageLoader.Avalonia"
+             mc:Ignorable="d"
+             d:DesignWidth="1920"
+             d:DesignHeight="1080"
+             x:Class="InteractiveApp.Views.MainView"
+             x:DataType="vm:MainViewModel">
+    <Design.DataContext>
+        <!-- This only sets the DataContext for the previewer in an IDE,
+         to set the actual DataContext for runtime, set the DataContext property in code (look at App.axaml.cs) -->
+        <vm:MainViewModel />
+    </Design.DataContext>
+    <UserControl.Background>
+        <ImageBrush Stretch="Fill"
+                    Source="avares://InteractiveApp/Assets/fondo1.png">
+        </ImageBrush>
+    </UserControl.Background>
+    <Grid>
+        <Image 
+               Stretch="Fill"
+               IsVisible="{Binding IsLevelOk}"
+               anim:ImageBehavior.AnimatedSource="avares://InteractiveApp/Assets/completado.gif" />
+
+        <Grid ShowGridLines="False"
+              ColumnDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*"
+              RowDefinitions="*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*,*">
+            <Border Name="HuecoL"
+                    Background="Transparent"
+                    Grid.Row="9"
+                    Grid.Column="3" />
+            <Border Name="HuecoV"
+                    Background="Transparent"
+                    Grid.Row="22"
+                    Grid.Column="3" />
+            <Border Name="HuecoC"
+                    Background="Transparent"
+                    Grid.Row="19"
+                    Grid.Column="15" />
+            <Border Name="HuecoR"
+                    Background="Transparent"
+                    Grid.Row="10"
+                    Grid.Column="28" />
+            <Border Name="HuecoG"
+                    Background="Transparent"
+                    Grid.Row="25"
+                    Grid.Column="28" />
+
+            <Thumb Name="R"
+                   ZIndex="1" 
+                   Grid.Column="14"
+                   Grid.Row="2"
+                   Grid.ColumnSpan="5"
+                   Grid.RowSpan="5">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Tapped">
+                        <InvokeCommandAction CommandParameter="r"
+                                             Command="{Binding TapCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragDelta">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding ScrollCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragCompleted">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding DragCompletedCommand}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+                <Thumb.Template>
+                    <ControlTemplate>
+                        <Border Name="LetraR">
+                            <Border.Background>
+                                <ImageBrush Source="avares://InteractiveApp/Assets/r.png" />
+                            </Border.Background>
+
+                        </Border>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+            <Thumb Name="G"
+                   ZIndex="1"
+                   Grid.Column="18"
+                   Grid.Row="6"
+                   Grid.ColumnSpan="5"
+                   Grid.RowSpan="5">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Tapped">
+                        <InvokeCommandAction CommandParameter="g"
+                                             Command="{Binding TapCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragDelta">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding ScrollCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragCompleted">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding DragCompletedCommand}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+                <Thumb.Template>
+                    <ControlTemplate>
+                        <Border Name="LetraR">
+                            <Border.Background>
+                                <ImageBrush Source="avares://InteractiveApp/Assets/g.png" />
+                            </Border.Background>
+
+                        </Border>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+
+            <Thumb Name="V"
+                   ZIndex="1"
+                   Grid.Column="18"
+                   Grid.Row="12"
+                   Grid.ColumnSpan="5"
+                   Grid.RowSpan="5">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Tapped">
+                        <InvokeCommandAction CommandParameter="v"
+                                             Command="{Binding TapCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragDelta">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding ScrollCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragCompleted">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding DragCompletedCommand}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+                <Thumb.Template>
+                    <ControlTemplate>
+                        <Border>
+                            <Border.Background>
+                                <ImageBrush Source="avares://InteractiveApp/Assets/v.png" />
+                            </Border.Background>
+
+                        </Border>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+            <Thumb Name="C"
+                   ZIndex="1"
+                   Grid.Column="22"
+                   Grid.Row="2"
+                   Grid.ColumnSpan="5"
+                   Grid.RowSpan="5">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Tapped">
+                        <InvokeCommandAction CommandParameter="c"
+                                             Command="{Binding TapCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragDelta">
+                        
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding ScrollCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragCompleted">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding DragCompletedCommand}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+                <Thumb.Template>
+                    <ControlTemplate>
+                        <Border>
+                            <Border.Background>
+                                <ImageBrush Source="avares://InteractiveApp/Assets/c.png" />
+                            </Border.Background>
+
+                        </Border>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+
+            <Thumb Name="L"
+                   ZIndex="1"
+                   Grid.Column="18"
+                   Grid.Row="1"
+                   Grid.ColumnSpan="5"
+                   Grid.RowSpan="5">
+                <Interaction.Behaviors>
+                    <EventTriggerBehavior EventName="Tapped">
+                        <InvokeCommandAction CommandParameter="l"
+                                             Command="{Binding TapCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragDelta">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding ScrollCommand}" />
+                    </EventTriggerBehavior>
+                    <EventTriggerBehavior EventName="DragCompleted">
+                        <InvokeCommandAction PassEventArgsToCommand="True"
+                                             Command="{Binding DragCompletedCommand}" />
+                    </EventTriggerBehavior>
+                </Interaction.Behaviors>
+                <Thumb.Template>
+                    <ControlTemplate>
+                        <Border>
+                            <Border.Background>
+                                <ImageBrush Source="avares://InteractiveApp/Assets/l.png" />
+                            </Border.Background>
+
+                        </Border>
+                    </ControlTemplate>
+                </Thumb.Template>
+            </Thumb>
+
+        </Grid>
+
+    </Grid>
+
+
+</UserControl>
